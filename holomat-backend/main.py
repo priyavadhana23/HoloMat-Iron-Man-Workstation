@@ -13,6 +13,10 @@ from api.system import router as system_router
 from api.jarvis import router as jarvis_router
 from api.websocket import ws_router
 from api.testing import router as testing_router
+from api.object_scanner import router as scanner_router
+from api.humidity import router as humidity_router
+from api.arduino import router as arduino_router
+# from api.mediapipe_face import router as mediapipe_router  # Temporarily disabled
 
 app = FastAPI(title="HoloMat API")
 
@@ -27,6 +31,10 @@ app.include_router(sensors_router, prefix="/api")
 app.include_router(system_router, prefix="/api")
 app.include_router(jarvis_router, prefix="/api")
 app.include_router(testing_router, prefix="/api")
+app.include_router(scanner_router, prefix="/api")
+app.include_router(humidity_router, prefix="/api")
+app.include_router(arduino_router, prefix="/api")
+# app.include_router(mediapipe_router, prefix="/api")  # Temporarily disabled
 app.include_router(ws_router)
 
 @app.get("/")

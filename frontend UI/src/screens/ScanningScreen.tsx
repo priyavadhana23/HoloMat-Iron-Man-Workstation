@@ -116,9 +116,14 @@ export function ScanningScreen({ onComplete }: ScanningScreenProps) {
             transition={{ duration: 0.3 }}
         >
             <div className="scanning-content">
-                {/* Video Feed */}
+                {/* Video Feed - Positioned at top */}
                 {stream && !error && (
-                    <div className="video-container">
+                    <motion.div
+                        className="video-container"
+                        initial={{ opacity: 0, y: -20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.5 }}
+                    >
                         <video
                             ref={videoRef}
                             autoPlay
@@ -136,10 +141,10 @@ export function ScanningScreen({ onComplete }: ScanningScreenProps) {
                                 <span>✓ Face Detected</span>
                             </motion.div>
                         )}
-                    </div>
+                    </motion.div>
                 )}
 
-                {/* Progress ring */}
+                {/* Progress ring - Centered below video */}
                 <div className="progress-container">
                     <svg className="progress-ring" viewBox="0 0 200 200">
                         {/* Background ring */}
